@@ -18,19 +18,31 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
 
       - run: npm ci
 
+      - name: Dependency audit (runtime deps)
+        run: npm audit --omit=dev
+
       - name: Build (site lives at /Portfolio/)
         run: npx vite build --base=/Portfolio/
 
-      - uses: actions/upload-pages-artifact@v3
+      - name: Smoke-test the build
+        run: |
+          npx vite preview --port 4173 --strictPort &
+          sleep 3
+          code=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:4173/)
+          echo "GET / -> $code"
+          test "$code" = "200"
+          curl -s http://localhost:4173/ | grep -q "Aniket Nayek"
+
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
@@ -42,4 +54,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

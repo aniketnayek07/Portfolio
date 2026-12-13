@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build & audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Dependency audit (runtime deps)
+        run: npm audit --omit=dev
+
+      - name: Build
+        run: npm run build
+
+      - name: Paths gate (no /tiles or transient files in the bundle)
+        run: |
+          ! grep -q "tiles/" dist/index.html
+          test -f dist/index.html
+          test -f dist/share-og.jpg 2>/dev/null || test -f dist/favicon.svg
+
+  smoke:
+    name: Smoke-test the build
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Serve and probe
+        run: |
+          npx vite preview --port 4173 --strictPort &
+          sleep 3
+          code=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:4173/)
+          echo "GET / -> $code"
+          test "$code" = "200"
+          curl -s http://localhost:4173/ | grep -q "Aniket Nayek"
+          echo "title OK"
