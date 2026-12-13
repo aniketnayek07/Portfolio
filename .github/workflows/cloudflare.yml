@@ -34,11 +34,18 @@ jobs:
       - name: Build
         run: npx vite build --base=/
 
+      - name: Ensure the Pages project exists
+        if: env.CF_TOKEN_SET != ''
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx -y wrangler@latest pages project create aniket-nayek-portfolio --production-branch=main
+        continue-on-error: true
+
       - name: Publish to Cloudflare Pages
         if: env.CF_TOKEN_SET != ''
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          wranglerVersion: latest
-          command: pages deploy dist --project-name=aniket-nayek-portfolio --branch=${{ github.event_name == 'pull_request' && github.head_ref || github.ref_name }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CF_BRANCH: ${{ github.event_name == 'pull_request' && github.head_ref || github.ref_name }}
+        run: npx -y wrangler@latest pages deploy dist --project-name=aniket-nayek-portfolio --branch="$CF_BRANCH"
