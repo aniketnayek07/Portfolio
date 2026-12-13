@@ -15,9 +15,8 @@ concurrency:
 
 jobs:
   deploy:
-    # skipped silently until the CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID
-    # repo secrets are set
-    if: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+    # the publish step is skipped silently until the CLOUDFLARE_API_TOKEN /
+    # CLOUDFLARE_ACCOUNT_ID repo secrets are set
     runs-on: ubuntu-latest
     env:
       CF_TOKEN_SET: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -36,6 +35,7 @@ jobs:
         run: npx vite build --base=/
 
       - name: Publish to Cloudflare Pages
+        if: env.CF_TOKEN_SET != ''
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
