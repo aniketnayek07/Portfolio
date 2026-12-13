@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Design tokens — monochrome collage, warm earth accents
+------------------------------------------------------------------ */
+@theme {
+  --color-ink: #060606;
+  --color-paper: #e8e8e7;
+  --color-ash: #a7a9aa;
+  --color-umber: #5e4c47;
+  --color-tan: #a68877;
+  --color-clay: #946b59;
+
+  --font-display: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-cjk: "Noto Sans Bengali", "Noto Sans Devanagari", "Nirmala UI", sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-paper);
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  /* outlined display text */
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--color-paper);
+  }
+
+  /* film grain over the collage */
+  .bg-grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .vertical-rl {
+    writing-mode: vertical-rl;
+  }
+
+  /* keyboard focus: a ring that shows on every control */
+  :where(a, button, input, [tabindex]):focus-visible {
+    outline: 2px solid #e8e8e7;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* thin light rim so a cut-out figure still reads on black */
+  .avatar-rim {
+    filter: drop-shadow(0 0 1px rgba(232, 232, 231, 0.9))
+      drop-shadow(0 0 2px rgba(232, 232, 231, 0.5))
+      drop-shadow(0 0 10px rgba(232, 232, 231, 0.18));
+  }
+
+  /* ribbons slide in from off-canvas, one after another */
+  .ribbon {
+    animation: ribbon-in 1.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* floating hash marks */
+  .float-slow {
+    animation: float-y 8s ease-in-out infinite alternate;
+  }
+
+  /* icon stickers: bob and tilt on their own cycle */
+  .sticker-float {
+    animation: sticker-float var(--float-duration, 6s) ease-in-out var(--float-delay, 0s) infinite both;
+  }
+
+  /* the page motion control stops every decorative loop at once */
+  .motion-paused .marquee-track,
+  .motion-paused .sticker-float,
+  .motion-paused .breathe,
+  .motion-paused .float-slow {
+    animation-play-state: paused !important;
+  }
+
+  /* top ticker: drops in, then runs forever */
+  .intro-marquee {
+    animation: marquee-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .marquee-track {
+    animation: marquee 36s linear infinite;
+  }
+
+  .marquee-wrap:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes marquee-in {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes ribbon-in {
+  from {
+    transform: translateX(-1700px);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* slow idle breathing for the portrait */
+@keyframes breathe {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.breathe {
+  animation: breathe 9s ease-in-out infinite;
+}
+
+@keyframes float-y {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(2px, -7px, 0);
+  }
+  100% {
+    transform: translate3d(-2px, -13px, 0);
+  }
+}
+
+@keyframes sticker-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--sticker-rot, 0deg));
+  }
+  50% {
+    transform: translateY(-9px) rotate(calc(var(--sticker-rot, 0deg) + 3deg));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ribbon,
+  .float-slow,
+  .sticker-float,
+  .breathe,
+  .intro-marquee,
+  .marquee-track {
+    animation: none;
+  }
+}
