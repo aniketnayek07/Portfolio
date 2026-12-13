@@ -4,7 +4,16 @@ import { profile } from '../data/profile'
 
 const EASE = [0.16, 1, 0.3, 1]
 
-const ITEMS = ['Front-End & Web Developer', 'React', 'Node', 'Python', 'New Delhi, India']
+const ITEMS = [
+  'Full Stack',
+  'Web Developer',
+  'React',
+  'Node',
+  'Python',
+  'Freelancer',
+  'Open to Work',
+  'New Delhi, India',
+]
 const TRIPLED = Array.from({ length: 3 }).flatMap(() => ITEMS)
 
 function Row({ hidden = false }) {
