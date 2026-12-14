@@ -5,6 +5,7 @@ import Ribbons from './Ribbons'
 import BinaryScramble from './BinaryScramble'
 import ContactModal from './ContactModal'
 import Sticker from './Sticker'
+import GlyphSwap from './GlyphSwap'
 import { Sparkles, Terminal } from 'lucide-react'
 const EASE = [0.16, 1, 0.3, 1]
 
@@ -183,14 +184,14 @@ export default function Hero() {
                 delay={2.2}
               />
 
-              {/* first-name glyph */}
+              {/* first-name glyph: Bengali ⇄ Devanagari, quiet fade swap */}
               <motion.div
                 variants={fade}
                 initial={reduce ? false : 'hidden'}
                 animate="show"
                 className="absolute left-0 top-[3.4%] z-20 font-cjk text-[6.4vw] font-black leading-[1.06] tracking-[-0.01em] text-paper"
               >
-                {profile.glyphs.city}
+                <GlyphSwap words={[profile.glyphs.city, profile.glyphs.cityAlt]} />
               </motion.div>
 
               {/* hash marks */}

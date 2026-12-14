@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import { MotionConfig } from 'framer-motion'
 import TopMarquee from './components/TopMarquee'
 import Navbar from './components/Navbar'
@@ -6,13 +5,8 @@ import Hero from './components/Hero'
 import Work from './components/Work'
 import Projects from './components/Projects'
 import Contact from './components/Contact'
-import { profile } from './data/profile'
 
 export default function App() {
-  useEffect(() => {
-    document.title = `${profile.firstName} ${profile.lastName} — ${profile.role}`
-  }, [])
-
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen overflow-x-clip bg-ink">

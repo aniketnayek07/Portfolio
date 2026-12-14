@@ -1,6 +1,7 @@
 import { Briefcase, Code2 } from 'lucide-react'
 import { profile } from '../data/profile'
 import Sticker from './Sticker'
+import CountUp from './CountUp'
 
 export default function Work() {
   return (
@@ -13,7 +14,7 @@ export default function Work() {
         icon={Briefcase}
         tone="paper"
         rot={8}
-        className="-z-10 right-[5%] top-36 hidden lg:flex"
+        className="-z-10 right-[4%] top-16 flex opacity-30 lg:right-[5%] lg:top-36 lg:opacity-100"
         size={64}
         dur={6}
       />
@@ -21,7 +22,7 @@ export default function Work() {
         icon={Code2}
         tone="ink"
         rot={-8}
-        className="-z-10 bottom-24 left-[3%] hidden lg:flex"
+        className="-z-10 bottom-24 left-[2%] flex opacity-30 lg:left-[3%] lg:opacity-100"
         size={48}
         dur={7}
         delay={1.6}
@@ -52,7 +53,7 @@ export default function Work() {
                 {stat.label}
               </dt>
               <dd className="mt-2 font-display text-[clamp(32px,3.6vw,52px)] font-bold leading-none tracking-[-0.03em] text-paper">
-                {stat.value}
+                <CountUp value={stat.value} />
               </dd>
             </div>
           ))}

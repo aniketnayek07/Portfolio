@@ -24,7 +24,7 @@ export default function Sticker({
   return (
     <div
       aria-hidden="true"
-      className={`sticker-float pointer-events-none absolute z-10 flex select-none items-center justify-center border ${tones[tone]} ${className}`}
+      className={`sticker-float pointer-events-none absolute flex select-none items-center justify-center border ${tones[tone]} ${className}`}
       style={{
         width: size,
         height: size,

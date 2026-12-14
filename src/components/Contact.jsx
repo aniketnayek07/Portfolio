@@ -1,6 +1,7 @@
 import { ArrowUpRight, Mail, Send } from 'lucide-react'
 import { profile } from '../data/profile'
 import Sticker from './Sticker'
+import PressableLink from './PressableLink'
 
 export default function Contact() {
   const { email, location, links } = profile.contact
@@ -15,7 +16,7 @@ export default function Contact() {
         icon={Mail}
         tone="paper"
         rot={-8}
-        className="-z-10 right-[5%] top-36 hidden lg:flex"
+        className="-z-10 right-[4%] top-16 flex opacity-30 lg:right-[5%] lg:top-36 lg:opacity-100"
         size={64}
         dur={6.2}
         delay={1.2}
@@ -24,7 +25,7 @@ export default function Contact() {
         icon={Send}
         tone="ash"
         rot={9}
-        className="-z-10 bottom-24 left-[3%] hidden lg:flex"
+        className="-z-10 bottom-24 left-[2%] flex opacity-30 lg:left-[3%] lg:opacity-100"
         size={48}
         dur={6.8}
         delay={3.1}
@@ -48,34 +49,40 @@ export default function Contact() {
         </div>
 
         {/* email */}
-        <a
+        <PressableLink
           href={`mailto:${email}`}
-          className="group mt-10 flex flex-wrap items-center justify-between gap-6 border-y border-paper/10 py-7"
+          whileHover={{ x: 4 }}
+          whileTap={{ x: 4 }}
+          transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+          className="row-press group mt-10 flex flex-wrap items-center justify-between gap-6 border-y border-paper/10 py-7 outline-offset-4 transition-transform duration-150 active:translate-x-1 data-[pressed]:translate-x-1"
         >
           <span className="min-w-0 break-all font-display text-[clamp(18px,4vw,52px)] font-bold leading-[1.05] tracking-[-0.035em] text-paper">
             {email}
           </span>
-          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-paper/25 text-paper transition-colors duration-300 group-hover:border-paper group-hover:bg-paper group-hover:text-ink">
-            <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          <span className="row-circle grid h-12 w-12 shrink-0 place-items-center rounded-full border border-paper/25 text-paper transition-colors duration-300 group-hover:border-paper group-hover:bg-paper group-hover:text-ink group-active:border-paper group-active:bg-paper group-active:text-ink">
+            <ArrowUpRight className="row-arrow h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-active:-translate-y-0.5 group-active:translate-x-0.5" />
           </span>
-        </a>
+        </PressableLink>
 
         {/* links */}
         <ul className="border-b border-paper/10">
           {links.map((link, index) => (
             <li key={link.label} className="border-b border-paper/10 last:border-b-0">
-              <a
+              <PressableLink
                 href={link.href}
                 {...(link.external ? { target: '_blank', rel: 'noreferrer' } : {})}
                 {...(link.download ? { download: '' } : {})}
-                className="group grid grid-cols-[auto_1fr_auto] items-center gap-5 py-6 sm:gap-8"
+                whileHover={{ x: 4 }}
+                whileTap={{ x: 4 }}
+                transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                className="row-press group grid grid-cols-[auto_1fr_auto] items-center gap-5 py-6 outline-offset-4 transition-transform duration-150 active:translate-x-1 data-[pressed]:translate-x-1 sm:gap-8"
               >
                 <span className="font-mono text-[10px] tracking-[0.2em] text-ash">
                   0{index + 1}
                 </span>
 
                 <span className="min-w-0">
-                  <span className="block font-display text-[clamp(20px,2.6vw,32px)] font-bold uppercase leading-none tracking-[-0.025em] text-paper transition-transform duration-500 ease-out group-hover:translate-x-1.5">
+                  <span className="row-title block font-display text-[clamp(20px,2.6vw,32px)] font-bold uppercase leading-none tracking-[-0.025em] text-paper transition-transform duration-500 ease-out group-hover:translate-x-1.5 group-active:translate-x-1.5">
                     {link.label}
                   </span>
                   <span className="mt-2 block truncate font-mono text-[9px] uppercase tracking-[0.18em] text-ash">
@@ -83,8 +90,8 @@ export default function Contact() {
                   </span>
                 </span>
 
-                <ArrowUpRight className="h-4 w-4 shrink-0 text-ash transition-colors duration-300 group-hover:text-paper" />
-              </a>
+                <ArrowUpRight className="row-list-arrow h-4 w-4 shrink-0 text-ash transition-colors duration-300 group-hover:text-paper group-active:text-paper" />
+              </PressableLink>
             </li>
           ))}
         </ul>

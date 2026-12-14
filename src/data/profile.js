@@ -13,6 +13,7 @@ export const profile = {
 
   glyphs: {
     city: 'অনিকেত',
+    cityAlt: 'अनिकेत',
     page: 'कोडर',
     hello: 'नायक',
   },

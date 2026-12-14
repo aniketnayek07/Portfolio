@@ -28,6 +28,38 @@
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     scrollbar-gutter: stable;
+    /* theme scrollbar: ink track, ash thumb (Firefox + standard) */
+    scrollbar-width: thin;
+    scrollbar-color: #3d3d3c var(--color-ink);
+  }
+
+  /* theme scrollbar (WebKit/Blink) */
+  ::-webkit-scrollbar {
+    width: 11px;
+    height: 11px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-ink);
+    border-left: 1px solid rgb(232 232 231 / 0.08);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #353534;
+    border: 3px solid var(--color-ink);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-ash);
+  }
+
+  ::-webkit-scrollbar-thumb:active {
+    background: var(--color-paper);
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: var(--color-ink);
   }
 
   body {
@@ -188,4 +220,32 @@
   .marquee-track {
     animation: none;
   }
+}
+
+/* ------------------------------------------------------------------
+   Held touch state: the same choreography the desktop cursor triggers.
+   Unlayered on purpose — it must win over Tailwind utilities while a
+   finger is down on a row.
+------------------------------------------------------------------ */
+.row-press[data-pressed] .row-title {
+  transform: translateX(0.375rem);
+}
+
+.row-press[data-pressed] .row-year {
+  color: rgb(232 232 231 / 0.25);
+}
+
+.row-press[data-pressed] .row-circle {
+  border-color: var(--color-paper);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.row-press[data-pressed] .row-arrow {
+  transform: translate(0.125rem, -0.125rem);
+  color: var(--color-ink);
+}
+
+.row-press[data-pressed] .row-list-arrow {
+  color: var(--color-paper);
 }
