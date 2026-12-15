@@ -34,6 +34,31 @@ const fade = {
   show: { opacity: 1, transition: { duration: 1, ease: EASE } },
 }
 
+const fadeSoft = {
+  hidden: { opacity: 0 },
+  show: { opacity: 1, transition: { duration: 1.3, ease: EASE } },
+}
+
+const dropIn = {
+  hidden: { opacity: 0, y: -34 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.9, ease: EASE } },
+}
+
+const riseIn = {
+  hidden: { opacity: 0, y: 26 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.9, ease: EASE } },
+}
+
+const nameParent = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.16, delayChildren: 0.2 } },
+}
+
+const reveal = {
+  hidden: { y: '112%' },
+  show: { y: '0%', transition: { duration: 0.95, ease: EASE } },
+}
+
 export default function Hero() {
   const reduce = useReducedMotion()
   const [contactOpen, setContactOpen] = useState(false)
@@ -161,15 +186,48 @@ export default function Hero() {
         <div className="absolute inset-0 hidden px-5 pt-[44px] sm:px-8 lg:block lg:px-12">
           <div className="mx-auto h-full w-full max-w-[1280px] px-5 sm:px-8 lg:px-12">
             <div className="relative h-full w-full">
+              {/* ghost initial behind the binary, cropped by the edge */}
+              <motion.div
+                variants={fadeSoft}
+                initial={reduce ? false : 'hidden'}
+                animate="show"
+                aria-hidden="true"
+                className="pointer-events-none absolute -left-[1%] top-[44%] z-10 select-none font-display text-[26vw] font-bold leading-none tracking-[-0.05em] text-paper"
+              >
+                A
+              </motion.div>
+
+              {/* duotone halftone arc, the right-hand ornament */}
+              <motion.div
+                variants={fadeSoft}
+                initial={reduce ? false : 'hidden'}
+                animate="show"
+                transition={{ duration: 1.4, ease: EASE, delay: 0.5 }}
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-[7%] top-[28%] z-10 w-[30vw] opacity-90"
+              >
+                <svg viewBox="0 0 100 100" className="h-auto w-full">
+                  <defs>
+                    <pattern id="halftone" width="5.4" height="5.4" patternUnits="userSpaceOnUse">
+                      <circle cx="2.7" cy="2.7" r="1.25" fill="#e8e8e7" />
+                    </pattern>
+                  </defs>
+                  <circle cx="76" cy="50" r="40" fill="url(#halftone)" opacity="0.42" />
+                  <circle cx="76" cy="50" r="27" fill="none" stroke="#e8e8e7" strokeWidth="0.5" opacity="0.7" />
+                  <line x1="30" y1="76" x2="100" y2="24" stroke="#e8e8e7" strokeWidth="0.5" opacity="0.65" />
+                  <line x1="34" y1="92" x2="100" y2="52" stroke="#e8e8e7" strokeWidth="0.5" opacity="0.5" />
+                </svg>
+              </motion.div>
+
               {/* binary */}
-              <BinaryScramble className="pointer-events-none absolute left-0 top-[min(54%,calc(100%-18rem))] z-20 hidden select-none font-mono text-[clamp(10px,1.62vw,23px)] leading-[1.55] tracking-[0.32em] text-paper sm:block" />
+              <BinaryScramble className="pointer-events-none absolute left-0 top-[min(52%,calc(100%-20rem))] z-20 hidden select-none mix-blend-difference font-mono text-[clamp(11px,1.85vw,26px)] font-medium leading-[1.55] tracking-[0.32em] text-paper sm:block" />
 
               {/* floating icon stickers */}
               <Sticker
                 icon={Sparkles}
                 tone="ink"
                 rot={-10}
-                className="right-[4%] top-[16%]"
+                className="right-[3%] top-[13%]"
                 size={52}
                 dur={5.6}
                 delay={0.6}
@@ -178,7 +236,7 @@ export default function Hero() {
                 icon={Terminal}
                 tone="paper"
                 rot={8}
-                className="bottom-[14%] left-[38%]"
+                className="bottom-[5%] left-[6%]"
                 size={48}
                 dur={6.4}
                 delay={2.2}
@@ -186,7 +244,7 @@ export default function Hero() {
 
               {/* first-name glyph: Bengali ⇄ Devanagari, quiet fade swap */}
               <motion.div
-                variants={fade}
+                variants={dropIn}
                 initial={reduce ? false : 'hidden'}
                 animate="show"
                 className="absolute left-0 top-[3.4%] z-20 font-cjk text-[6.4vw] font-black leading-[1.06] tracking-[-0.01em] text-paper"
@@ -215,25 +273,63 @@ export default function Hero() {
                 ))}
               </div>
 
-              {/* page label */}
+              {/* page label, overlapping the name's top edge */}
               <motion.div
-                variants={fade}
+                variants={riseIn}
                 initial={reduce ? false : 'hidden'}
                 animate="show"
-                className="absolute left-[55%] top-[9.5%] z-20 font-cjk text-[clamp(18px,5.8vw,84px)] font-bold tracking-[0.02em] text-paper"
+                className="absolute left-[55%] top-[16%] z-20 font-cjk text-[clamp(18px,5.8vw,84px)] font-bold tracking-[0.02em] text-paper"
               >
                 {profile.glyphs.page}
               </motion.div>
 
-              {/* name */}
+              {/* name, revealed word by word on one line */}
               <motion.h1
-                variants={fade}
                 initial={reduce ? false : 'hidden'}
                 animate="show"
+                variants={nameParent}
                 className="absolute left-0 top-[22%] z-30 whitespace-nowrap font-display text-[min(12.3vw,11.5rem)] font-bold uppercase leading-[0.84] tracking-[-0.05em] text-paper"
               >
-                {profile.firstName} {profile.lastName}
+                <span className="block overflow-hidden pb-[0.08em]">
+                  <motion.span variants={reveal} className="inline-block">
+                    {profile.firstName}
+                  </motion.span>
+                  <motion.span variants={reveal} className="inline-block">
+                    &nbsp;{profile.lastName}
+                  </motion.span>
+                </span>
               </motion.h1>
+
+              {/* framed portrait, centred over the lower band */}
+              <motion.div
+                initial={reduce ? false : { opacity: 0, y: 90, scale: 0.96 }}
+                animate={reduce ? {} : { opacity: 1, y: 0, scale: 1 }}
+                transition={{ type: 'spring', stiffness: 85, damping: 16, delay: 0.55 }}
+                className="absolute left-[40%] top-[46%] z-10 w-[24vw]"
+              >
+                <div className="bg-paper p-[clamp(6px,0.7vw,12px)] shadow-[0_30px_80px_-30px_rgba(0,0,0,0.85)]">
+                  <div className="border border-ink/15">
+                    <img
+                      src="/avatar-cut.png"
+                      alt={`${profile.firstName} ${profile.lastName}`}
+                      onError={(event) => {
+                        event.currentTarget.src = '/avatar.jpg'
+                      }}
+                      className="breathe block h-[clamp(260px,44vh,460px)] w-full object-cover object-[50%_0%]"
+                    />
+                  </div>
+                </div>
+              </motion.div>
+
+              {/* greeting stamp over the frame's bottom corner */}
+              <motion.div
+                initial={reduce ? false : { opacity: 0, scale: 1.3, rotate: -5 }}
+                animate={reduce ? {} : { opacity: 1, scale: 1, rotate: 0 }}
+                transition={{ type: 'spring', stiffness: 120, damping: 14, delay: 0.85 }}
+                className="pointer-events-none absolute -bottom-[2%] left-[27%] z-40 font-cjk text-[11vw] font-black leading-[0.95] tracking-[-0.01em] text-paper"
+              >
+                {profile.glyphs.hello}
+              </motion.div>
 
               {/* role */}
               <motion.p
